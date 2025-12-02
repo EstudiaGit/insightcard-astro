@@ -1,0 +1,42 @@
+---
+import InsightCard from '../components/blog/InsightCard.astro';
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="generator" content={Astro.generator} />
+  <title>InsightCard Preview</title>
+  <style>
+    @import '@fontsource/playfair-display';
+    @import '@fontsource/inter';
+    @import '../styles/global.css';
+  </style>
+</head>
+<body class="bg-gray-100 p-10">
+  <div class="max-w-2xl mx-auto">
+    <InsightCard
+      category="CAMBIO REGULATORIO"
+      severity='critical'
+      date="23 NOV 2025"
+      metric={{
+        value: "-40%",
+        trend: 'down',
+        label: "Reducción en licencias VFT 2025",
+        alertText: "REQUIERE ATENCIÓN",
+      }}
+      title="Nueva regulación urbanística en Canarias limita la construcción de viviendas turísticas"
+      excerpt="El Gobierno canario aprueba restricciones que reducirán en un 40% la construcción de alojamientos turísticos, priorizando vivienda residencial."
+      verdict={{
+        label: "VEREDICTO",
+        value: "Precaución",
+        status: 'caution',
+      }}
+      source="Canarias7"
+      url="#"
+    />
+  </div>
+</body>
+</html>

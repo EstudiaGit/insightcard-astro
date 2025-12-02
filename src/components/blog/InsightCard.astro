@@ -1,0 +1,123 @@
+---
+import { ArrowDown, ArrowUp } from 'lucide-react';
+
+interface Props {
+  category: string;
+  severity: 'critical' | 'warning' | 'info';
+  date: string;
+  metric: {
+    value: string;
+    trend: 'up' | 'down' | 'neutral';
+    label: string;
+    alertText?: string;
+  };
+  title: string;
+  excerpt: string;
+  verdict: {
+    label: string;
+    value: string;
+    status: 'good' | 'caution' | 'bad';
+  };
+  source: string;
+  url: string;
+}
+
+const {
+  category,
+  severity,
+  date,
+  metric,
+  title,
+  excerpt,
+  verdict,
+  source,
+  url,
+} = Astro.props;
+
+const mockData: Props = {
+  category: "CAMBIO REGULATORIO",
+  severity: 'critical',
+  date: "23 NOV 2025",
+  metric: {
+    value: "-40%",
+    trend: 'down',
+    label: "Reducción en licencias VFT 2025",
+    alertText: "REQUIERE ATENCIÓN",
+  },
+  title: "Nueva regulación urbanística en Canarias limita la construcción de viviendas turísticas",
+  excerpt: "El Gobierno canario aprueba restricciones que reducirán en un 40% la construcción de alojamientos turísticos, priorizando vivienda residencial.",
+  verdict: {
+    label: "VEREDICTO",
+    value: "Precaución",
+    status: 'caution',
+  },
+  source: "Canarias7",
+  url: "#",
+};
+---
+
+<a href={url} class="block border border-yellow-500 p-6 bg-white hover:shadow-lg transition-shadow duration-300">
+  <!-- Header -->
+  <header class="flex justify-between items-start mb-4">
+    <div class="flex items-center">
+      <span class="text-yellow-500 mr-2">§</span>
+      <span class="text-sm font-sans uppercase tracking-widest">{category}</span>
+    </div>
+    <div class="text-right">
+      <span class:list={[
+        "text-xs font-bold uppercase px-2 py-1 rounded",
+        {
+          'bg-red-100 text-red-700': severity === 'critical',
+          'bg-yellow-100 text-yellow-700': severity === 'warning',
+          'bg-blue-100 text-blue-700': severity === 'info',
+        }
+      ]}>
+        {severity === 'critical' ? 'CRÍTICO' : severity.toUpperCase()}
+      </span>
+      <p class="text-xs text-gray-500 mt-1">{date}</p>
+    </div>
+  </header>
+
+  <!-- MetricHighlight -->
+  <div class="mb-4">
+    <div class="flex items-center">
+      {metric.trend === 'down' && <ArrowDown className="text-red-500 h-8 w-8 mr-2" />}
+      {metric.trend === 'up' && <ArrowUp className="text-green-500 h-8 w-8 mr-2" />}
+      <span class="text-5xl font-serif font-bold">{metric.value}</span>
+    </div>
+    <p class="text-gray-600">{metric.label}</p>
+    {metric.alertText && <p class="text-yellow-600 font-bold text-sm mt-1">{metric.alertText}</p>}
+  </div>
+
+  <hr class="border-gray-200 my-4" />
+
+  <!-- ContentBody -->
+  <div class="mb-4">
+    <h2 class="text-2xl font-serif font-bold mb-2">{title}</h2>
+    <p class="text-gray-600 line-clamp-3">{excerpt}</p>
+  </div>
+
+  <!-- FooterVerdict -->
+  <footer class="bg-gray-50 p-4 border-l-4 border-yellow-500">
+    <div class="flex justify-between items-center">
+      <div>
+        <p class="text-sm uppercase text-gray-500">{verdict.label}</p>
+        <p class:list={[
+          "font-serif font-bold",
+          {
+            'text-green-700': verdict.status === 'good',
+            'text-yellow-700': verdict.status === 'caution',
+            'text-red-700': verdict.status === 'bad',
+          }
+        ]}>{verdict.value}</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500">FUENTE</p>
+        <p class="font-bold">{source}</p>
+      </div>
+      <div class="text-right">
+        <span class="text-yellow-600 font-bold">ANÁLISIS COMPLETO &rarr;</span>
+      </div>
+    </div>
+  </footer>
+</a>
